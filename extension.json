@@ -1,0 +1,14 @@
+{
+    "module": "EncuestaCalidadServicio",
+    "name": "encuesta calidad servicio",
+    "description": "Encuestas de calidad y servicio Century 21.",
+    "author": "Sebastian Silva",
+    "bundled": true,
+    "acceptableVersions": [
+        ">=9.3.0"
+    ],
+    "php": [
+        ">=8.3"
+    ],
+    "scripts": []
+}

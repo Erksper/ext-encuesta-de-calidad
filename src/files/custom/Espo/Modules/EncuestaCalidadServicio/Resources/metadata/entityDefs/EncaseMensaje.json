@@ -1,0 +1,41 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "trim": true
+        },
+        "periodo": {
+            "type": "link",
+            "entity": "EncasePeriodo",
+            "required": true
+        },
+        "usuario": {
+            "type": "link",
+            "entity": "User",
+            "required": true
+        },
+        "fechaUltimoEnvio": {
+            "type": "datetime"
+        }
+    },
+    "links": {
+        "periodo": {
+            "type": "belongsTo",
+            "entity": "EncasePeriodo"
+        },
+        "usuario": {
+            "type": "belongsTo",
+            "entity": "User"
+        }
+    },
+    "indexes": {
+        "periodoUsuario": {
+            "type": "unique",
+            "columns": [
+                "periodoId",
+                "usuarioId",
+                "deleted"
+            ]
+        }
+    }
+}

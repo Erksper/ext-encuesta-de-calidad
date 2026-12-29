@@ -1,0 +1,22 @@
+{
+    "scopeNames": {
+        "EncasePeriodo": "Calidad de servicio - Periodo",
+        "EncaseEncuesta": "Calidad de servicio - Encuesta",
+        "EncaseParticipante": "Calidad de servicio - Participante",
+        "EncaseCategoria": "Calidad de servicio - Categoría",
+        "EncasePregunta": "Calidad de servicio - Pregunta",
+        "EncaseRespuesta": "Calidad de servicio - Respuesta",
+        "EncaseMensaje": "Calidad de servicio - Mensaje",
+        "CalidadServicio": "Calidad de Servicio"
+    },
+    "scopeNamesPlural": {
+        "EncasePeriodo": "Calidad de servicio - Periodo",
+        "EncaseEncuesta": "Calidad de servicio - Encuesta",
+        "EncaseParticipante": "Calidad de servicio - Participante",
+        "EncaseCategoria": "Calidad de servicio - Categoría",
+        "EncasePregunta": "Calidad de servicio - Pregunta",
+        "EncaseRespuesta": "Calidad de servicio - Respuesta",
+        "EncaseMensaje": "Calidad de servicio - Mensaje",
+        "CalidadServicio": "Calidad de Servicio"
+    }
+}

@@ -1,0 +1,85 @@
+/* client/custom/modules/encuesta-de-liderazgo/res/css/el-mis-lideres.css */
+
+.encase-lideres-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.encase-lider-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 18px;
+    border: 2px solid var(--encase-color-gray-light, #E6E6E6);
+    border-radius: var(--encase-radius-lg, 8px);
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.encase-lider-item:hover {
+    border-color: var(--encase-color-primary, #ffc72c);
+    box-shadow: 0 2px 8px rgba(255,199,44,0.25);
+    transform: translateY(-1px);
+}
+
+.encase-lider-item.encase-lider-completado {
+    cursor: not-allowed;
+    opacity: 0.55;
+    background: var(--encase-color-gray-bg, #F8F9FA);
+}
+
+.encase-lider-item.encase-lider-completado:hover {
+    border-color: var(--encase-color-gray-light, #E6E6E6);
+    box-shadow: none;
+    transform: none;
+}
+
+.encase-lider-nombre {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--encase-color-dark, #414042);
+}
+
+.encase-lider-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.encase-badge-pendiente {
+    background: #EEF1F5;
+    color: #566573;
+}
+
+.encase-badge-parcial {
+    background: #FEF3E2;
+    color: #B9770E;
+}
+
+.encase-badge-completado {
+    background: #E9F7EF;
+    color: #1E8449;
+}
+
+.encase-lideres-empty,
+.encase-lideres-sin-periodo {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--encase-color-gray-medium, #666);
+}
+
+.encase-lideres-empty i,
+.encase-lideres-sin-periodo i {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 14px;
+    color: var(--encase-color-primary, #ffc72c);
+}

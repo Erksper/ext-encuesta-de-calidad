@@ -1,0 +1,50 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "trim": true
+        },
+        "pregunta": {
+            "type": "text",
+            "required": true
+        },
+        "tipo": {
+            "type": "enum",
+            "options": [
+                "seleccion_simple",
+                "texto"
+            ],
+            "default": "seleccion_simple",
+            "required": true
+        },
+        "categoria": {
+            "type": "link",
+            "entity": "EncaseCategoria",
+            "required": true
+        },
+        "orden": {
+            "type": "int",
+            "default": 0
+        },
+        "activa": {
+            "type": "bool",
+            "default": true
+        },
+        "subcategoria": {
+            "type": "varchar"
+        },
+        "obligatoria": {
+            "type": "bool",
+            "default": true
+        },
+        "opciones": {
+            "type": "jsonArray"
+        }
+    },
+    "links": {
+        "categoria": {
+            "type": "belongsTo",
+            "entity": "EncaseCategoria"
+        }
+    }
+}

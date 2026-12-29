@@ -1,0 +1,4 @@
+{
+    "controller": "encuesta-calidad-servicio:controllers/calidad-servicio",
+    "iconClass": "fas fa-star"
+}

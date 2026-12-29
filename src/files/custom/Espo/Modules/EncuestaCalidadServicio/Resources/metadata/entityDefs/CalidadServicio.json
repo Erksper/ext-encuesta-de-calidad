@@ -1,0 +1,6 @@
+{
+    "fields": {
+        "name": {"type": "varchar", "trim": true}
+    },
+    "collection": {"orderBy": "name", "order": "asc"}
+}

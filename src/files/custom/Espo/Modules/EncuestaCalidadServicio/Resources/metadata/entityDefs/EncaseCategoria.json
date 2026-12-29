@@ -1,0 +1,16 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "trim": true
+        },
+        "informacion": {
+            "type": "text"
+        },
+        "orden": {
+            "type": "int",
+            "default": 0
+        }
+    },
+    "links": {}
+}

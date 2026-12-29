@@ -1,0 +1,13 @@
+{
+    "entity": true,
+    "object": true,
+    "tab": false,
+    "acl": true,
+    "layouts": true,
+    "customizable": false,
+    "importable": false,
+    "stream": false,
+    "type": "Base",
+    "module": "EncuestaCalidadServicio",
+    "isCustom": true
+}

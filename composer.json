@@ -1,0 +1,16 @@
+{
+    "name": "espocrm/ext-encuesta-calidad-servicio",
+    "require": {
+        "php": ">=8.3"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Espo\\Modules\\EncuestaCalidadServicio\\": "src/files/custom/Espo/Modules/EncuestaCalidadServicio",
+            "tests\\unit\\Espo\\Modules\\EncuestaCalidadServicio\\": "tests/unit/Espo/Modules/EncuestaCalidadServicio"
+        }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5",
+        "phpstan/phpstan": "^2.1"
+    }
+}

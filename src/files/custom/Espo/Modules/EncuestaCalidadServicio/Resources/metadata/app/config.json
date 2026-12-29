@@ -1,0 +1,22 @@
+{
+    "params": {
+        "encaseWhatsappModoPrueba": {
+            "level": "internal"
+        },
+        "encaseTelefonosPrueba": {
+            "level": "internal"
+        },
+        "encaseEsperaGeneral": {
+            "level": "internal"
+        },
+        "encaseEsperaIndividual": {
+            "level": "internal"
+        },
+        "whatsappToken": {
+            "level": "internal"
+        },
+        "whatsappPhoneNumberId": {
+            "level": "internal"
+        }
+    }
+}

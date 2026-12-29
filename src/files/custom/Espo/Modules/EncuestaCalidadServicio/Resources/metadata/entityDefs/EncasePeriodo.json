@@ -1,0 +1,20 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "trim": true
+        },
+        "fechaInicio": {
+            "type": "date",
+            "required": true
+        },
+        "fechaFin": {
+            "type": "date",
+            "required": true
+        },
+        "fechaUltimoEnvioGeneral": {
+            "type": "datetime"
+        }
+    },
+    "links": {}
+}

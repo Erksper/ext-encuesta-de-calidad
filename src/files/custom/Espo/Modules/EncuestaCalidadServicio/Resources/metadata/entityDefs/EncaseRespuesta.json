@@ -1,0 +1,42 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "trim": true
+        },
+        "encuesta": {
+            "type": "link",
+            "entity": "EncaseEncuesta",
+            "required": true
+        },
+        "pregunta": {
+            "type": "link",
+            "entity": "EncasePregunta",
+            "required": true
+        },
+        "seleccion": {
+            "type": "enum",
+            "options": [
+                "",
+                "5",
+                "4",
+                "3",
+                "2",
+                "1"
+            ]
+        },
+        "texto": {
+            "type": "text"
+        }
+    },
+    "links": {
+        "encuesta": {
+            "type": "belongsTo",
+            "entity": "EncaseEncuesta"
+        },
+        "pregunta": {
+            "type": "belongsTo",
+            "entity": "EncasePregunta"
+        }
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "trim": true
+        },
+        "fecha": {
+            "type": "date",
+            "required": true
+        },
+        "periodo": {
+            "type": "link",
+            "entity": "EncasePeriodo",
+            "required": true
+        },
+        "claTeam": {
+            "type": "link",
+            "entity": "Team",
+            "required": false
+        }
+    },
+    "links": {
+        "periodo": {
+            "type": "belongsTo",
+            "entity": "EncasePeriodo"
+        },
+        "claTeam": {
+            "type": "belongsTo",
+            "entity": "Team"
+        }
+    }
+}

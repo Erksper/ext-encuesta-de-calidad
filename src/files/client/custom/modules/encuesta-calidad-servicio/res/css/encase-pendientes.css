@@ -1,0 +1,58 @@
+/* client/custom/modules/encuesta-de-liderazgo/res/css/el-pendientes.css */
+
+.encase-pendiente-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 13px;
+    background: #FEF3E2;
+    color: #B9770E;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.encase-oficina-group-row td {
+    background: var(--encase-color-gray-bg, #F8F9FA) !important;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--encase-color-primary-dark, #a19276);
+    padding: 8px 14px !important;
+}
+
+.encase-btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 2px solid #25D366;
+    background: #fff;
+    color: #1E8449;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.encase-btn-whatsapp:hover:not(:disabled) {
+    background: #25D366;
+    color: #fff;
+}
+
+.encase-btn-whatsapp:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    border-color: var(--encase-color-gray-light, #E6E6E6);
+    color: var(--encase-color-gray-medium, #666);
+}
+
+.encase-fecha-envio {
+    font-size: 11px;
+    color: var(--encase-color-gray-medium, #666);
+    white-space: nowrap;
+}
