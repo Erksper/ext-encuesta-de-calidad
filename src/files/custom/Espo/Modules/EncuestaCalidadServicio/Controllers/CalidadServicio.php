@@ -7,6 +7,7 @@ use Espo\Core\Exceptions\BadRequest;
 use Espo\Core\Exceptions\Forbidden;
 use Espo\Core\Utils\Config;
 use Espo\Entities\User;
+use Espo\Modules\EncuestaCalidadServicio\Classes\Elegibles;
 use Espo\ORM\EntityManager;
 
 class CalidadServicio
@@ -36,7 +37,7 @@ class CalidadServicio
         return [
             'yaContesto' => (bool) $yaContesto,
             'esCasaNacional' => $casaNacional,
-            'puedeContestar' => (bool) array_intersect($roles, ['director', 'gerente', 'coordinador']),
+            'puedeContestar' => Elegibles::incluye($this->entityManager->getPDO(), $this->user->getId()),
             'esAdmin' => $this->user->isAdmin(),
             'periodo' => $periodo ? [
                 'id' => $periodo->getId(),
@@ -57,10 +58,27 @@ class CalidadServicio
         $id = $data->periodoId ?? null;
         $inicio = (string) ($data->fechaInicio ?? '');
         $fin = (string) ($data->fechaFin ?? '');
+        $periodo = $id
+            ? $this->entityManager->getEntityById('EncasePeriodo', $id)
+            : $this->entityManager->getNewEntity('EncasePeriodo');
+
+        if (!$periodo) {
+            throw new BadRequest('El periodo indicado no existe.');
+        }
+
+        // Al editar, la fecha de inicio no cambia.
+        if ($id) {
+            $inicio = $periodo->get('fechaInicio');
+        }
+
         $formato = '/^\d{4}-\d{2}-\d{2}$/';
 
         if (!preg_match($formato, $inicio) || !preg_match($formato, $fin) || $inicio >= $fin) {
             throw new BadRequest('La fecha de inicio debe ser anterior a la fecha de fin.');
+        }
+
+        if (!$id && $inicio < $this->hoy()) {
+            throw new BadRequest('La fecha de inicio no puede ser anterior a hoy.');
         }
 
         if ($fin < $this->hoy()) {
@@ -76,14 +94,6 @@ class CalidadServicio
 
         if ($repositorio->where($filtro)->findOne()) {
             throw new BadRequest('Las fechas se cruzan con otro periodo.');
-        }
-
-        $periodo = $id
-            ? $this->entityManager->getEntityById('EncasePeriodo', $id)
-            : $this->entityManager->getNewEntity('EncasePeriodo');
-
-        if (!$periodo) {
-            throw new BadRequest('El periodo indicado no existe.');
         }
 
         $periodo->set([

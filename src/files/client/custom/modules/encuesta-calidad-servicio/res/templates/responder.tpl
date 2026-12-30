@@ -6,12 +6,12 @@
 <div class="encase-encuesta-header">
 <div class="encase-encuesta-header-info">
 <h2>Encuesta de Calidad de Servicio Casa Nacional</h2>
-<p>Responde las preguntas de cada pestaña y envía la encuesta. Si sales antes, no se guarda nada.</p>
+<p><span class="encase-resaltado">Responde las preguntas de cada pestaña y envía la encuesta.</span> Si sales antes, no se guarda nada.</p>
 </div>
 </div>
 <div class="encase-instrucciones">
-<p>Valoramos su opinión. Su retroalimentación es fundamental para cumplir nuestra misión de apoyarlo con efectividad.</p>
-<p>Por favor, califique su nivel de satisfacción con los siguientes servicios de Casa Matriz en el 2026, usando una escala de 1 (Muy Insatisfecho) a 5 (Muy Satisfecho).</p>
+<p><span class="encase-resaltado">Valoramos su opinión.</span> Su retroalimentación es fundamental para cumplir nuestra misión de apoyarlo con efectividad.</p>
+<p><span class="encase-resaltado">Por favor, califique su nivel de satisfacción con los siguientes servicios de Casa Matriz en el 2026</span>, usando una escala de 1 (Muy Insatisfecho) a 5 (Muy Satisfecho).</p>
 </div>
 </div></div>
 <div class="encase-main-card"><div class="encase-main-card-body">

@@ -5,7 +5,7 @@
     "author": "Sebastian Silva",
     "bundled": true,
     "acceptableVersions": [
-        ">=9.3.0"
+        ">=9.1.0"
     ],
     "php": [
         ">=8.3"

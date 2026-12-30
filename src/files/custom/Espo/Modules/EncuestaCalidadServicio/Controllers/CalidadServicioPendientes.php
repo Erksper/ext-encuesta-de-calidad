@@ -7,6 +7,7 @@ use Espo\Core\Exceptions\BadRequest;
 use Espo\Core\Exceptions\Forbidden;
 use Espo\Core\Utils\Config;
 use Espo\Entities\User;
+use Espo\Modules\EncuestaCalidadServicio\Classes\Elegibles;
 use Espo\ORM\EntityManager;
 
 class CalidadServicioPendientes
@@ -153,6 +154,7 @@ class CalidadServicioPendientes
              INNER JOIN role r ON r.id = ru.role_id AND r.deleted = 0
              WHERE u.deleted = 0 AND u.is_active = 1
              AND LOWER(r.name) IN ('director', 'gerente', 'coordinador')
+             AND " . Elegibles::CONDICION . "
              AND NOT EXISTS (SELECT 1 FROM encase_participante p
                 WHERE p.usuario_id = u.id AND p.periodo_id = ? AND p.deleted = 0)
              GROUP BY u.id, u.first_name, u.last_name

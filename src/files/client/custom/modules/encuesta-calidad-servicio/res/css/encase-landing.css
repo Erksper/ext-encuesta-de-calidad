@@ -186,3 +186,8 @@
 .record-container .encase-opcion-btn { border-radius: 30px; }
 .record-container .encase-opcion-btn.selected { background: #ffc72c; border-color: #ffc72c; color: #414042; box-shadow: 0 8px 20px rgba(255,199,44,0.4); }
 .record-container .encase-instrucciones { background: #f7f5f1; border-radius: 8px; }
+
+.encase-resaltado { display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; background: linear-gradient(to bottom, transparent 40%, #ffc72c 40%); padding: 0 8px; color: #212529; }
+
+.record-container .encase-instrucciones p, .record-container .encase-descripcion, .record-container .encase-anonimato-texto, .record-container .encase-encuesta-header-info p { font-size: 18px; line-height: 1.9; }
+.record-container .encase-descripcion { margin-bottom: 32px; }

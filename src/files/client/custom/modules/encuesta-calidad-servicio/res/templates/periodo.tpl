@@ -13,11 +13,11 @@
 <div class="encase-periodo-fechas">
 <div class="encase-periodo-fecha-group">
     <label for="encase-fecha-inicio">Fecha de inicio</label>
-    <input type="date" id="encase-fecha-inicio" value="{{fechaInicio}}">
+    <input type="date" id="encase-fecha-inicio" value="{{fechaInicio}}" min="{{minInicio}}" {{#if editando}}disabled{{/if}}>
 </div>
 <div class="encase-periodo-fecha-group">
     <label for="encase-fecha-fin">Fecha de fin</label>
-    <input type="date" id="encase-fecha-fin" value="{{fechaFin}}">
+    <input type="date" id="encase-fecha-fin" value="{{fechaFin}}" min="{{minFin}}">
 </div>
 </div>
 <div class="encase-periodo-acciones">

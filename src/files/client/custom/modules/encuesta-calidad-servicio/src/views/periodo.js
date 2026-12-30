@@ -20,7 +20,16 @@ define('encuesta-calidad-servicio:views/periodo', ['view'], function (View) {
         },
 
         data: function () {
-            return this.periodo || {};
+            var hoy = this.getDateTime().getToday();
+            var p = this.periodo;
+
+            return {
+                fechaInicio: p && p.fechaInicio,
+                fechaFin: p && p.fechaFin,
+                editando: !!p,
+                minInicio: p ? '' : hoy,
+                minFin: hoy
+            };
         },
 
         guardarPeriodo: function () {

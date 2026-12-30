@@ -92,7 +92,7 @@ define('encuesta-calidad-servicio:views/responder', ['view'], function (View) {
                     '</div>';
 
                 panesHtml += '<div class="encase-tab-pane' + (activa ? ' active' : '') + '" id="' + tabId + '">' +
-                    '<p class="text-muted">' + Handlebars.Utils.escapeExpression(cat.informacion || '') + '</p>' +
+                    '<p class="encase-descripcion"><span class="encase-resaltado">' + Handlebars.Utils.escapeExpression(cat.informacion || '') + '</span></p>' +
                     preguntasHtml +
                     (this.categorias[index + 1] ? '' : '<p class="text-center"><strong>GRACIAS POR SU TIEMPO Y SU PARTICIPACIÓN.</strong></p>') +
                     siguienteHtml +

@@ -21,7 +21,7 @@ define('encuesta-calidad-servicio:controllers/calidad-servicio', ['controllers/b
         },
 
         actionReportes: function () {
-            this.main('encuesta-calidad-servicio:views/en-construccion', {scope: 'CalidadServicio'});
+            this.main('encuesta-calidad-servicio:views/reportes', {scope: 'CalidadServicio'});
         },
 
         actionAjustes: function () {

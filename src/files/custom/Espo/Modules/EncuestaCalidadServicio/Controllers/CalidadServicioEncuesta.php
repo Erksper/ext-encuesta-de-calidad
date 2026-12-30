@@ -7,6 +7,7 @@ use Espo\Core\Exceptions\BadRequest;
 use Espo\Core\Exceptions\Forbidden;
 use Espo\Core\Utils\Config;
 use Espo\Entities\User;
+use Espo\Modules\EncuestaCalidadServicio\Classes\Elegibles;
 use Espo\ORM\EntityManager;
 
 class CalidadServicioEncuesta
@@ -104,17 +105,8 @@ class CalidadServicioEncuesta
     /** Valida rol, periodo activo y que no haya contestado. Devuelve el id del periodo. */
     private function periodoParaContestar(): string
     {
-        $pdo = $this->entityManager->getPDO();
-        $sth = $pdo->prepare(
-            "SELECT COUNT(*) FROM role_user ru
-             INNER JOIN role r ON r.id = ru.role_id AND r.deleted = 0
-             WHERE ru.user_id = ? AND ru.deleted = 0
-             AND LOWER(r.name) IN ('director', 'gerente', 'coordinador')"
-        );
-        $sth->execute([$this->user->getId()]);
-
-        if (!$sth->fetchColumn()) {
-            throw new Forbidden('Tu rol no puede contestar esta encuesta.');
+        if (!Elegibles::incluye($this->entityManager->getPDO(), $this->user->getId())) {
+            throw new Forbidden('Tu usuario no debe contestar esta encuesta.');
         }
 
         $periodo = $this->entityManager->getRDBRepository('EncasePeriodo')

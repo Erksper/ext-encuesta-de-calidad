@@ -13,7 +13,7 @@
     <i class="fas fa-calendar-check"></i> Periodo activo: <strong>{{inicio}}</strong> al <strong>{{fin}}</strong>
     <p class="encase-anonimato-texto">
         <i class="fas fa-user-secret"></i>
-        Responde la encuesta de manera totalmente anónima, ten la confianza de que nadie podrá saber qué respondiste.
+        <span class="encase-resaltado">Responde la encuesta de manera totalmente anónima, ten la confianza de que nadie podrá saber qué respondiste.</span>
         Este módulo se hizo especialmente pensando en el anonimato y no relaciona tus respuestas con tu usuario.
     </p>
 </div>
