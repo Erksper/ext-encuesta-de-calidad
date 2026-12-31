@@ -30,7 +30,7 @@ define('encuesta-calidad-servicio:views/pendientes', ['view'], function (View) {
         },
 
         _fecha: function (fecha) {
-            return fecha ? this.getDateTime().toDisplayDateTime(fecha) : 'Nunca enviado';
+            return fecha ? this.getDateTime().toDisplay(fecha) : 'Nunca enviado';
         },
 
         _renderTabla: function (resp) {
