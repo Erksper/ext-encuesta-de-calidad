@@ -191,3 +191,7 @@
 
 .record-container .encase-instrucciones p, .record-container .encase-descripcion, .record-container .encase-anonimato-texto, .record-container .encase-encuesta-header-info p { font-size: 18px; line-height: 1.9; }
 .record-container .encase-descripcion { margin-bottom: 32px; }
+
+/* Las negritas de las preguntas deben distinguirse del resto del texto */
+.record-container .encase-pregunta-block .encase-pregunta-texto { font-weight: 400; }
+.record-container .encase-pregunta-texto strong, .record-container .encase-metrica-texto strong { font-weight: 900; color: #212529; }

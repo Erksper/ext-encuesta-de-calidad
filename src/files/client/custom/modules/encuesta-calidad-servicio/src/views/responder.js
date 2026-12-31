@@ -125,7 +125,7 @@ define('encuesta-calidad-servicio:views/responder', ['view'], function (View) {
             }
 
             return '<div class="encase-pregunta-block">' +
-                '<div class="encase-pregunta-texto">' + Handlebars.Utils.escapeExpression(p.texto) +
+                '<div class="encase-pregunta-texto">' + Handlebars.Utils.escapeExpression(p.texto).replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>') +
                 (p.obligatoria ? '' : ' <small>(opcional)</small>') + '</div>' +
                 body +
                 '</div>';

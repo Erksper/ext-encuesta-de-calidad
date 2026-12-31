@@ -2,6 +2,10 @@ define('encuesta-calidad-servicio:views/reportes', ['view'], function (View) {
 
     var esc = function (t) { return Handlebars.Utils.escapeExpression(t === null || t === undefined ? '' : t); };
 
+    var negritas = function (t) {
+        return esc(t).replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>');
+    };
+
     // Tamaño de cada página de comentarios, en caracteres. Ajustar a prueba y error.
     var CAPACIDAD = 1800;
     var MINIMO_POR_COMENTARIO = 150;
@@ -90,7 +94,7 @@ define('encuesta-calidad-servicio:views/reportes', ['view'], function (View) {
             if (rec) {
                 tabs += '<button class="encase-tab-btn" data-tab="rec">Recomendación</button>';
                 paneles += '<div data-panel="rec" style="display:none;"><div class="encase-hoja encase-recomendacion">' +
-                    '<h2>Recomendación</h2><p>' + esc(rec.texto) + '</p><strong>' + esc(rec.porcentaje) + '%</strong>' +
+                    '<h2>Recomendación</h2><p>' + negritas(rec.texto) + '</p><strong>' + esc(rec.porcentaje) + '%</strong>' +
                     '<p>Probabilidad de recomendación</p></div>' +
                     this.hojasComentarios({name: 'Recomendación', comentarios: rec.comentarios}) + '</div>';
             }
@@ -108,15 +112,16 @@ define('encuesta-calidad-servicio:views/reportes', ['view'], function (View) {
             var base = c.preguntas.length ? c.preguntas[0].opciones : [];
             var leyenda = base.map(function (o, i) {
                 return '<b>' + (i + 1) + '</b> ' + esc(o);
-            }).reverse().join(' &nbsp;|&nbsp; ');
+            }).join(' &nbsp;|&nbsp; ');
 
             var filas = c.preguntas.map(function (p) {
-                return '<div class="encase-metrica"><div class="encase-metrica-texto">' + esc(p.texto) + '</div>' +
+                return '<div class="encase-metrica"><div class="encase-metrica-texto">' + negritas(p.texto) + '</div>' +
                     '<div class="encase-barra-fondo"><div class="encase-barra-valor" style="width:' + (p.promedio * 20) + '%;">' +
                     Number(p.promedio).toFixed(2) + '</div></div></div>';
             }).join('');
 
-            return '<div class="encase-hoja"><h2>' + esc(c.name) + '</h2><div class="encase-leyenda">' + leyenda + '</div>' +
+            return '<div class="encase-hoja"><h2 class="encase-titulo-promedio"><span>' + esc(c.name) + '</span>' +
+                (c.preguntas.length ? '<span>' + esc(c.promedio) + '%</span>' : '') + '</h2><div class="encase-leyenda">' + leyenda + '</div>' +
                 filas + '</div>';
         },
 

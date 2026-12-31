@@ -12,7 +12,6 @@ use Espo\ORM\EntityManager;
 
 class CalidadServicioPendientes
 {
-    // Completar cuando se aprueben las plantillas en Meta.
     private const PLANTILLA_INVITACION = 'evaluacion_a_casa_nacional_2026';
     private const PLANTILLA_RECORDATORIO = 'evaluacion_a_casa_nacional_2026';
 

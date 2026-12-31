@@ -97,7 +97,6 @@ class CalidadServicioAjustes
                 foreach ($datos['preguntas'] as $i => [$texto, $subcategoria, $escala]) {
                     $clave = [
                         'categoriaId' => $categoria->getId(),
-                        'pregunta' => $texto,
                         'tipo' => $escala === 't' ? 'texto' : 'seleccion_simple',
                     ];
 
@@ -107,7 +106,9 @@ class CalidadServicioAjustes
                     $pregunta = null;
 
                     foreach ($this->entityManager->getRDBRepository('EncasePregunta')->where($clave)->find() as $candidata) {
-                        if (($candidata->get('opciones') ?? []) === $opciones) {
+                        if (str_replace('**', '', $candidata->get('pregunta')) === str_replace('**', '', $texto)
+                            && ($candidata->get('opciones') ?? []) === $opciones
+                        ) {
                             $pregunta = $candidata;
                             break;
                         }
@@ -119,7 +120,8 @@ class CalidadServicioAjustes
                     }
 
                     $pregunta->set($clave + [
-                        'name' => mb_substr($texto, 0, 250),
+                        'name' => mb_substr(str_replace('**', '', $texto), 0, 250),
+                        'pregunta' => $texto,
                         'subcategoria' => $subcategoria,
                         'opciones' => $opciones,
                         'obligatoria' => true,

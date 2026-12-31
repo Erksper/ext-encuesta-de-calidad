@@ -102,6 +102,12 @@ class CalidadServicioReportes
         }
         unset($categoria);
 
+        foreach ($categorias as &$categoria) {
+            $promedios = array_column($categoria['preguntas'], 'promedio');
+            $categoria['promedio'] = $promedios ? round(array_sum($promedios) / count($promedios) * 20, 1) : null;
+        }
+        unset($categoria);
+
         return [
             'periodos' => $periodos,
             'periodoId' => $periodoId,

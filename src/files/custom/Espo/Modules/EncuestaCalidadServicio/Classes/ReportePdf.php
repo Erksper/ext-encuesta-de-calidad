@@ -9,6 +9,8 @@ class ReportePdf
     {
         $e = fn ($t) => htmlspecialchars((string) $t, ENT_QUOTES, 'UTF-8');
 
+        $negritas = fn ($t) => preg_replace('/\*\*(.+?)\*\*/s', '<b>$1</b>', $e($t));
+
         $html = '<html><head><meta charset="UTF-8"><style>
             @page { margin: 34px 40px 44px; }
             body { font-family: DejaVu Sans, sans-serif; color: #414042; font-size: 11px; }
@@ -34,10 +36,12 @@ class ReportePdf
             . '<p><b>' . (int) $datos['total'] . '</b> encuesta(s) respondida(s)</p></div>';
 
         foreach ($datos['categorias'] as $c) {
-            $html .= '<div class="nueva"><h2>' . $e($c['name']) . '</h2><table>';
+            $html .= '<div class="nueva"><h2>'
+                . ($c['preguntas'] ? '<span style="float:right;">' . $c['promedio'] . '%</span>' : '')
+                . $e($c['name']) . '</h2><table>';
 
             foreach ($c['preguntas'] as $p) {
-                $html .= '<tr><td style="width:52%; text-align:right;">' . $e($p['texto']) . '</td>'
+                $html .= '<tr><td style="width:52%; text-align:right;">' . $negritas($p['texto']) . '</td>'
                     . '<td style="width:40%;"><div class="fondo"><div class="barra" style="width:' . ($p['promedio'] * 20)
                     . '%;"></div></div></td><td style="width:8%;"><b>' . number_format($p['promedio'], 2) . '</b></td></tr>';
             }
@@ -59,7 +63,7 @@ class ReportePdf
         $rec = $datos['recomendacion'];
 
         if ($rec) {
-            $html .= '<div class="nueva"><h2>Recomendación</h2><div class="recomendacion"><p>' . $e($rec['texto'])
+            $html .= '<div class="nueva"><h2>Recomendación</h2><div class="recomendacion"><p>' . $negritas($rec['texto'])
                 . '</p><div class="numero">' . $rec['porcentaje'] . '%</div><p>Probabilidad de recomendación</p></div>';
 
             foreach ($rec['comentarios'] as $texto) {
